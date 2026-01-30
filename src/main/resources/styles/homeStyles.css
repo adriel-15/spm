@@ -1,0 +1,87 @@
+/* === GLOBAL TEXT STYLES === */
+.label.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-padding: 8 16;
+}
+
+/* === ACTION BUTTON COLORS === */
+.button.add {
+    -fx-background-color: #28a745; /* green */
+}
+
+.button.edit {
+    -fx-background-color: #007bff; /* blue */
+}
+
+.button.delete {
+    -fx-background-color: #dc3545; /* red */
+}
+
+/* Optional: hover states */
+.button:hover {
+    -fx-opacity: 0.85;
+}
+
+.table-row-cell:filled:green {
+    -fx-background-color: #d4edda;
+}
+
+.table-row-cell:filled:yellow {
+    -fx-background-color: #fff3cd;
+}
+
+.table-row-cell:filled:red {
+    -fx-background-color: #f8d7da;
+}
+
+.table-row-cell:filled:green:selected {
+    -fx-background-color: #bcdcc8;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:filled:yellow:selected {
+    -fx-background-color: #e6dbb5;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:filled:red:selected {
+    -fx-background-color: #e6b8b8;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.table-view:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:filled:focused:selected .table-cell {
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.table-view {
+    -fx-font-size: 18px;
+    -fx-cell-size: 30px;
+}
+
+

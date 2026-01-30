@@ -1,0 +1,62 @@
+/* ---------- Title ---------- */
+.label.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Labels ---------- */
+.label {
+    -fx-font-size: 18px;
+}
+
+/* ---------- Inputs ---------- */
+.text-field {
+    -fx-font-size: 18px;
+    -fx-padding: 8 10 8 10;
+}
+
+/* keep DatePicker native */
+.date-picker {
+    -fx-font-size: 18px;
+}
+
+/* ---------- Error placeholder ---------- */
+.error-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #c0392b;
+}
+
+/* ---------- Primary button ---------- */
+.primary-button {
+    -fx-background-color: #4caf50;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 26 10 26;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #43a047;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #388e3c;
+}
+
+/* ---------- Back button ---------- */
+.back-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #555;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+    -fx-cursor: hand;
+}
+
+.back-button:hover {
+    -fx-text-fill: #000;
+    -fx-underline: true;
+}
+
+
