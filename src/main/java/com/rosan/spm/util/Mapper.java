@@ -12,6 +12,7 @@ import com.rosan.spm.models.SimplePropertyModel;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Locale;
 
@@ -19,10 +20,12 @@ public class Mapper {
 
     public PropertyDisplayModel toPropertyDisplayModel(Lease lease, List<Payment> payments){
 
-        LocalDate start = lease.getStartDate();
+        LocalDate start = lease.getStartDate()
+                .with(TemporalAdjusters.lastDayOfMonth());
+
         LocalDate today = LocalDate.now();
 
-        int expectedPayments = -1; // -1 to not count the first move tenant move in or 0 to count the first month
+        int expectedPayments = 0; // -1 to not count the first move tenant move in or 0 to count the first month
         LocalDate dueDate = start;
 
         // count valid due dates until today

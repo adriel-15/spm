@@ -55,7 +55,7 @@ if (-Not (Test-Path $installerDest)) {
 Write-Host "Running jpackage..."
 $jpackageArgs = @(
     "--type", "exe"
-    "--name", "SPM"
+    "--name", "Sakurai"
     "--app-version", "1.0.0"
     "--vendor", "Sakurai Software"
     "--input", $inputDir
@@ -65,7 +65,6 @@ $jpackageArgs = @(
     "--win-shortcut"
     "--win-menu"
     "--win-menu-group", "Sakurai Software"
-    "--win-shortcut-name", "Sakurai Properties Manager"
     "--java-options", "-Dspm.config=$dbConfig"
 )
 

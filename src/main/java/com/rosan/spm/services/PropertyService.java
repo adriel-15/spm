@@ -6,6 +6,8 @@ import com.rosan.spm.models.*;
 import com.rosan.spm.dal.SpmDaoImpl;
 import com.rosan.spm.util.Mapper;
 
+import java.time.temporal.TemporalAdjuster;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Objects;
 
@@ -112,7 +114,7 @@ public class PropertyService {
         var payment = new Payment();
         payment.setAmount(model.amountProperty().get());
         payment.setLease(lease);
-        payment.setPaidDate(model.paymentDateProperty().get());
+        payment.setPaidDate(model.paymentDateProperty().get().with(TemporalAdjusters.lastDayOfMonth()));
 
         spmDaoImpl.savePayment(payment);
     }

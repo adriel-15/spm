@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -28,7 +29,7 @@ public class PaymentViewModel {
         loadPayments(leaseId);
     }
 
-    private void loadPayments(int leaseId){
+    private void loadPayments(int leaseId) {
         payments.clear();
 
         List<Payment> leasePayments =
@@ -41,9 +42,7 @@ public class PaymentViewModel {
                 ));
 
         LocalDate leaseStart = property.getLeaseStartDateValue();
-        int startDay = leaseStart.getDayOfMonth();
-
-        YearMonth start = YearMonth.from(leaseStart).plusMonths(1);
+        YearMonth start = YearMonth.from(leaseStart);
 
         YearMonth lastPaymentMonth = leasePayments.stream()
                 .map(p -> YearMonth.from(p.getPaidDate()))
@@ -53,17 +52,36 @@ public class PaymentViewModel {
         YearMonth now = YearMonth.now();
         YearMonth end = lastPaymentMonth.isAfter(now) ? lastPaymentMonth : now;
 
+        double monthlyAmount = property.getLeaseAmount().get();
+
         for (YearMonth ym = start; !ym.isAfter(end); ym = ym.plusMonths(1)) {
 
             Payment existing = paymentMap.get(ym);
 
-            int validDay = Math.min(startDay, ym.lengthOfMonth());
-            LocalDate paymentDate = ym.atDay(validDay);
+            // 📅 ALWAYS last day of month
+            LocalDate paymentDate = ym.atEndOfMonth();
+
+            double amountToPay;
+
+            if (existing != null) {
+                // Already paid → keep original amount
+                amountToPay = existing.getAmount();
+            } else if (ym.equals(start)) {
+                // 🧮 FIRST MONTH → prorated
+                int daysInMonth = ym.lengthOfMonth();
+                int startDay = leaseStart.getDayOfMonth();
+                int daysOccupied = daysInMonth - startDay;
+                double dailyRate = monthlyAmount / daysInMonth;
+                amountToPay = Math.round(dailyRate * daysOccupied * 100.0) / 100.0;
+            } else {
+                // 💰 NORMAL MONTH
+                amountToPay = monthlyAmount;
+            }
 
             PaymentRowModel row = new PaymentRowModel(
                     ym,
                     paymentDate,
-                    existing != null ? existing.getAmount():property.getLeaseAmount().get(),
+                    amountToPay,
                     existing != null
             );
 
@@ -101,7 +119,7 @@ public class PaymentViewModel {
 
         int startDay = property.getLeaseStartDateValue().getDayOfMonth();
         int validDay = Math.min(startDay, next.lengthOfMonth());
-        LocalDate paymentDate = next.atDay(validDay);
+        LocalDate paymentDate = next.atDay(validDay).with(TemporalAdjusters.lastDayOfMonth());
 
         PaymentRowModel row = new PaymentRowModel(
                 next,
